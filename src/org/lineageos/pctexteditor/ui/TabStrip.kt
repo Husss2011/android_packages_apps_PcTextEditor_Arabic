@@ -4,6 +4,7 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -55,6 +56,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.lineageos.pctexteditor.R
 import org.lineageos.pctexteditor.core.TabInfo
+import org.lineageos.pcui.scroll.mouseDragScroll
 
 private val TAB_SHAPE = RoundedCornerShape(12.dp)
 
@@ -96,9 +98,12 @@ fun TabStrip(
         IconButton(onClick = actions.onToggleSidebar) {
             Icon(Icons.AutoMirrored.Outlined.ViewSidebar, contentDescription = stringResource(R.string.action_sidebar))
         }
+        val tabScroll = rememberScrollState()
         Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
             Row(
-                Modifier.weight(1f, fill = false).horizontalScroll(rememberScrollState()).padding(vertical = 6.dp, horizontal = 2.dp),
+                // A mouse drag scrolls the tabs; no scrollbar in a strip this thin.
+                Modifier.weight(1f, fill = false).mouseDragScroll(tabScroll, Orientation.Horizontal).horizontalScroll(tabScroll)
+                    .padding(vertical = 6.dp, horizontal = 2.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.InsertDriveFile
@@ -49,6 +50,7 @@ import org.lineageos.pctexteditor.R
 import org.lineageos.pctexteditor.core.RecentDay
 import org.lineageos.pctexteditor.core.RecentFile
 import org.lineageos.pctexteditor.core.RecentFiles
+import org.lineageos.pcui.scroll.desktopScroll
 
 data class SidebarActions(
     val onOpenFile: () -> Unit,
@@ -93,7 +95,8 @@ fun Sidebar(recent: List<RecentFile>, actions: SidebarActions) {
 @Composable
 private fun RecentList(recent: List<RecentFile>, actions: SidebarActions) {
     if (recent.isEmpty()) return RecentEmpty()
-    LazyColumn(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    val recentList = rememberLazyListState()
+    LazyColumn(Modifier.desktopScroll(recentList), state = recentList, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         items(recent, key = { it.uri }) { file -> RecentRow(file, actions) }
     }
 }
