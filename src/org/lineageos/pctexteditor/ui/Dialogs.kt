@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ViewSidebar
 import androidx.compose.material.icons.automirrored.outlined.WrapText
@@ -55,6 +54,7 @@ import org.lineageos.pctexteditor.EditorSettings
 import org.lineageos.pctexteditor.EditorViewModel
 import org.lineageos.pctexteditor.R
 import org.lineageos.pctexteditor.ThemeMode
+import org.lineageos.pcui.scroll.desktopVerticalScroll
 
 /** Shows the dialog the view model asks for; each kind has its own composable. */
 @Composable
@@ -149,7 +149,7 @@ private fun SettingsDialog(
         icon = { DialogIcon(Icons.Outlined.Settings) },
         title = { Text(stringResource(R.string.settings_title), fontWeight = FontWeight.SemiBold) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.desktopVerticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 SectionTitle(R.string.appearance_section)
                 SettingsGroup {
                     Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

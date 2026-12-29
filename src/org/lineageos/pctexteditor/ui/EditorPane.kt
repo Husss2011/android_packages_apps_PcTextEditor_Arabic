@@ -3,6 +3,7 @@ package org.lineageos.pctexteditor.ui
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -57,6 +58,8 @@ import androidx.compose.runtime.snapshotFlow
 import org.lineageos.pctexteditor.core.SyntaxHighlighter
 import org.lineageos.pctexteditor.core.SyntaxLanguage
 import org.lineageos.pctexteditor.core.TextLines
+import org.lineageos.pcui.scroll.rememberScrollbarAdapter
+import org.lineageos.pcui.scroll.scrollbar
 
 private val TEXT_PADDING_H = 12.dp
 private val TEXT_PADDING_V = 8.dp
@@ -99,11 +102,15 @@ fun EditorPane(
         if (takesFocus) runCatching { focus.requestFocus() }
     }
 
-    BoxWithConstraints(modifier.fillMaxSize().background(colors.surface)) {
+    // Scrollbars only: a mouse drag in the text selects it, so it does not scroll the text.
+    val sidewaysBar = Modifier.scrollbar(rememberScrollbarAdapter(horizontal), Orientation.Horizontal).takeUnless {
+        settings.wordWrap
+    } ?: Modifier
+    BoxWithConstraints(modifier.fillMaxSize().background(colors.surface).then(sidewaysBar)) {
         val viewportHeight = constraints.maxHeight
         val viewportWidth = maxWidth
         ScrollToMatch(find, layout, vertical, horizontal, viewportHeight)
-        Row(Modifier.fillMaxSize().verticalScroll(vertical)) {
+        Row(Modifier.fillMaxSize().scrollbar(rememberScrollbarAdapter(vertical)).verticalScroll(vertical)) {
             if (settings.lineNumbers) LineGutter(doc.state.text, doc.state.selection.start, layout, style, vertical, viewportHeight)
             val sideways = Modifier.horizontalScroll(horizontal).widthIn(min = viewportWidth).takeUnless {
                 settings.wordWrap
